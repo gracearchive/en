@@ -1,0 +1,177 @@
+/* ═════════════ 3 · 放映：投影仪把作品投到墙上 ═════════════ */
+@property --slat{syntax:"<number>";inherits:true;initial-value:0}
+#work.pj{position:fixed;inset:0;z-index:20;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:#0e0c11;color:#f4eee9;opacity:0;transition:opacity .6s var(--ease);
+  --sw:min(92vw,calc((100svh - 318px) * 1.6),1500px)}
+#work.pj.on{opacity:1}
+.pj-amb{position:absolute;left:50%;top:42%;width:150vmax;height:95vmax;transform:translate(-50%,-50%);filter:blur(90px) saturate(1.3);opacity:0;transition:opacity 2s var(--ease) .6s;pointer-events:none}
+.pj.lit .pj-amb{opacity:.34}
+.pj-wall{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(120% 90% at 50% 38%,transparent 30%,rgba(8,6,10,.72) 100%),
+  radial-gradient(60% 40% at 50% 100%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%)}
+.pj-wall::after{content:"";position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1.2px);background-size:26px 26px}
+
+.pj-top{position:relative;z-index:6;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px clamp(16px,3vw,40px) 6px;font-size:11px;letter-spacing:.26em;color:rgba(244,238,233,.6)}
+.pj-top button{transition:color .3s,background .3s,border-color .3s}
+.pj-back{justify-self:start;text-transform:uppercase}.pj-back:hover{color:#fff}
+.pj-count{font:italic 15px var(--latin);letter-spacing:.14em;color:var(--accent)}
+.pj-tools{justify-self:end;display:flex;gap:10px;align-items:center}
+.pj-sound{white-space:nowrap;display:flex;align-items:center;gap:9px;height:34px;padding:0 14px 0 12px;border:1px solid rgba(255,255,255,.2);border-radius:99px;letter-spacing:.16em;color:rgba(244,238,233,.8)}
+.pj-sound svg{width:17px;height:14px;display:block}.pj-sound .w{display:none}
+.pj-sound[aria-pressed="true"]{border-color:var(--accent);color:#1b1620;background:var(--accent)}
+.pj-sound[aria-pressed="true"] .w{display:block}.pj-sound[aria-pressed="true"] .x{display:none}
+.pj-sound:hover{border-color:var(--accent)}
+.pj-vol{display:flex;align-items:center;gap:8px;width:0;opacity:0;overflow:hidden;transition:width .4s var(--ease),opacity .3s}
+.pj.sound-on .pj-vol{width:150px;opacity:1}
+.pj-vol input{flex:1;min-width:0;height:22px;accent-color:var(--accent);cursor:pointer}
+.pj-vol output{width:34px;font-size:10px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:rgba(244,238,233,.7)}
+.pj-full{width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;font-size:14px;letter-spacing:0;color:rgba(244,238,233,.8)}.pj-full:hover{border-color:var(--accent);color:#fff}
+
+.pj-stage{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,22px);min-height:0;padding:6px 0}
+.pj-screen{width:var(--sw);aspect-ratio:16/10;perspective:1800px;transition:opacity .45s var(--ease),transform .5s var(--io),filter .45s}
+.pj-face{position:relative;width:100%;height:100%;border-radius:10px;overflow:hidden;background:#000;transform-style:preserve-3d;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 90px -10px color-mix(in srgb,var(--accent) 45%,transparent),0 50px 120px -40px #000}
+.pj-face video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;background:#000}
+.pj-face video.on{opacity:1}
+.pj-screen:fullscreen{width:100vw;display:grid;place-items:center;background:#000}.pj-screen:fullscreen .pj-face{border-radius:0;height:auto;aspect-ratio:16/10;max-height:100vh;width:min(100vw,160vh)}
+.pj-play{position:absolute;inset:0;z-index:3;cursor:pointer}
+.pj-play::after{content:"";position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px;border-radius:50%;background:rgba(14,12,17,.55) ;backdrop-filter:blur(8px);opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s var(--ease);
+  -webkit-mask:none}
+.pj-play::before{content:"";position:absolute;z-index:1;left:50%;top:50%;margin:-11px 0 0 -7px;border:11px solid transparent;border-left:18px solid #fff;border-right:0;opacity:0;transition:opacity .3s}
+.pj.paused .pj-play::after{opacity:1;transform:none}.pj.paused .pj-play::before{opacity:1}
+.pj-arrow{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);color:rgba(244,238,233,.8);font-size:16px;transition:all .3s var(--ease)}
+.pj-arrow:hover{border-color:var(--accent);color:#1b1620;background:var(--accent)}
+.pj-arrow:disabled{opacity:.2;pointer-events:none}
+.pj-end{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:22px;background:rgba(10,8,12,.72);backdrop-filter:blur(14px);text-align:center;animation:pjFade .5s var(--ease)}
+.pj-end[hidden]{display:none}
+.pj-end p{margin:0;font:300 clamp(18px,2.2vw,28px) var(--serif);letter-spacing:.3em}
+.pj-end div{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.pj-end button{height:44px;padding:0 22px;border-radius:99px;border:1px solid rgba(255,255,255,.3);font-size:12px;letter-spacing:.2em;transition:all .3s}
+.pj-end .next{background:var(--accent);border-color:var(--accent);color:#1b1620}.pj-end button:hover{transform:translateY(-2px)}
+@keyframes pjFade{from{opacity:0}}
+
+/* 开场字幕：一段话先投在幕布上 */
+.pj-card{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:26px;padding:8% 12%;text-align:center;cursor:pointer;
+  background:radial-gradient(120% 120% at 50% 40%,#16141c,#07060a 75%);transition:opacity .9s var(--ease),filter .9s}
+.pj-card blockquote{margin:0;max-width:30em;font:300 clamp(15px,1.55vw,22px)/2.1 var(--serif);letter-spacing:.08em;color:rgba(255,244,226,.92);text-wrap:pretty;
+  opacity:0;animation:cardIn 2.2s var(--ease) .9s forwards}
+.pj-card cite{font:italic 13px var(--latin);letter-spacing:.16em;color:var(--accent);opacity:0;animation:cardIn 1.6s var(--ease) 2.4s forwards}
+.pj-card-go{font-size:11px;letter-spacing:.3em;color:rgba(244,238,233,.55);border-bottom:1px solid rgba(244,238,233,.25);padding-bottom:4px;opacity:0;animation:cardIn 1.2s var(--ease) 3.4s forwards}
+.pj-card-go:hover{color:var(--accent);border-color:var(--accent)}
+.pj-card.gone{opacity:0;filter:blur(6px);pointer-events:none}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (max-width:820px){.pj-card{padding:6% 7%;gap:16px}.pj-card blockquote{font-size:13px;line-height:1.9}}
+
+/* 片子的每一格 */
+.pj-reel{position:relative;z-index:6;display:flex;gap:6px;width:var(--sw);max-width:100%;margin:8px auto 0;padding:0 2px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.pj-reel::-webkit-scrollbar{display:none}
+.pj-reel button{position:relative;flex:1 0 auto;min-width:74px;text-align:left;padding:10px 12px 0 0;font:400 12px var(--serif);letter-spacing:.14em;color:rgba(244,238,233,.42);white-space:nowrap;transition:color .4s}
+.pj-reel button::before,.pj-reel b{content:"";position:absolute;left:0;right:6px;top:0;height:2px;border-radius:2px;background:rgba(255,255,255,.14)}
+.pj-reel b{background:var(--accent);transform:scaleX(0);transform-origin:left}
+.pj-reel button.past b{transform:scaleX(1) !important;opacity:.45}
+.pj-reel i{font:italic 12px var(--latin);margin-right:8px;opacity:.7}
+.pj-reel button.on{color:#fff}.pj-reel button.on i{color:var(--accent);opacity:1}.pj-reel button:hover{color:#fff}
+
+/* 光束、灰尘、投影仪 */
+.pj-beam{position:absolute;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen;opacity:0;filter:blur(5px);
+  background:linear-gradient(0deg,color-mix(in srgb,var(--tint) 30%,rgba(255,255,255,.34)),rgba(255,255,255,.03) 70%)}
+.pj.lit .pj-beam{animation:beamOn 1.5s steps(1) forwards,beamBreathe 5s ease-in-out 1.5s infinite}
+@keyframes beamOn{0%{opacity:0}8%{opacity:.9}14%{opacity:.1}22%{opacity:.8}30%{opacity:.25}42%,100%{opacity:.75}}
+@keyframes beamBreathe{50%{opacity:.6}}
+.pj-dust{position:absolute;z-index:5;left:50%;bottom:0;width:min(60vw,760px);height:230px;transform:translateX(-50%);pointer-events:none;opacity:.8}
+.pj-foot{position:relative;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:clamp(12px,3vw,48px);padding:10px clamp(16px,3vw,40px) clamp(14px,2.4vh,26px);min-height:150px}
+.pj-info{align-self:end;max-width:32em}
+.pj-kind{font-size:10px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase}
+.pj-info h1{margin:8px 0 10px;font:500 clamp(22px,2.5vw,34px)/1.2 var(--serif);letter-spacing:.14em}
+.pj-info h1 em{margin-left:14px;font:italic 400 .58em var(--latin);letter-spacing:.04em;color:rgba(244,238,233,.5)}
+.pj-info p{margin:4px 0 0;font:300 clamp(13px,1.05vw,15px)/1.8 var(--serif);letter-spacing:.08em;color:rgba(244,238,233,.78);text-wrap:pretty}
+.pj-info p+p{color:rgba(244,238,233,.5)}
+.pj-projector{width:clamp(110px,11vw,160px);filter:drop-shadow(0 14px 24px rgba(0,0,0,.6))}
+.pj-projector svg{display:block;width:100%}
+.pj-projector .lens{animation:lens 3s ease-in-out infinite}@keyframes lens{50%{opacity:.82}}
+.pj-now{justify-self:end;text-align:right}
+.pj-now .no{display:block;font:italic 14px var(--latin);letter-spacing:.14em;color:var(--accent)}
+.pj-now strong{display:block;margin-top:6px;font:500 clamp(18px,1.9vw,26px) var(--serif);letter-spacing:.2em}
+.pj-now small{display:block;margin-top:6px;font:italic 14px var(--latin);color:rgba(244,238,233,.5)}
+
+/* 进场：灯灭，投影亮起 */
+.pj .pj-screen{opacity:0;filter:brightness(2.4) blur(6px)}
+.pj.lit .pj-screen{opacity:1;filter:none;transition:opacity .9s var(--ease) .5s,filter 1.3s var(--ease) .5s,transform .5s var(--io)}
+.pj .pj-reel,.pj .pj-foot>*{opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease) 1s,transform 1s var(--ease) 1s}
+.pj.lit .pj-reel,.pj.lit .pj-foot>*{opacity:1;transform:none}
+.pj.lit .pj-foot>:nth-child(2){transition-delay:.2s}
+/* 换一卷片子：咔嗒一下，画面滑走，灯闪一下 */
+.pj.swap .pj-screen{opacity:0;transform:translateX(-7%) rotate(-1.2deg);filter:brightness(2) blur(4px);transition:all .45s var(--io)}
+.pj.swap .pj-beam{animation:none;opacity:0;transition:opacity .2s}
+.pj.swap .pj-reel,.pj.swap .pj-foot>*{opacity:0;transition:opacity .3s}
+
+/* ── 换格的六种方式 ── */
+.pj-fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.pj-fx::before,.pj-fx::after{content:"";position:absolute;pointer-events:none}
+/* 栀月 · 翻牌 */
+.pj-face[data-fx="flip"].fx-in{animation:flipIn .52s cubic-bezier(.6,0,.9,.4) forwards}
+.pj-face[data-fx="flip"].fx-out{animation:flipOut .56s cubic-bezier(.1,.6,.3,1) forwards}
+@keyframes flipIn{to{transform:rotateY(calc(var(--dir) * 90deg)) scale(.9)}}
+@keyframes flipOut{from{transform:rotateY(calc(var(--dir) * -90deg)) scale(.9)}to{transform:none}}
+.fx-flip::before{inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);opacity:0}
+.fx-flip.in::before{animation:sheen .52s ease-in forwards}.fx-flip.out::before{animation:sheen .56s ease-out reverse forwards}
+@keyframes sheen{from{opacity:0;transform:translateX(-60%)}to{opacity:1;transform:translateX(60%)}}
+/* 相信 · 像素 */
+.fx-pixel canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+/* Avelyn · 缎带 */
+.fx-ribbon::before,.fx-ribbon::after{inset:-20% -40%;transform:translateX(calc(var(--dir) * -115%)) skewX(-16deg);transition:transform .62s var(--io)}
+.fx-ribbon::before{background:linear-gradient(100deg,#bfa8ec,#efe7ff 38%,#cdbbf3 55%,#b39be6 78%,#e4d8fb)}
+.fx-ribbon::after{inset:32% -40%;background:linear-gradient(100deg,#fff,#f4eeff 50%,#fff);opacity:.9;transition-duration:.5s;mix-blend-mode:screen}
+.fx-ribbon.in::before,.fx-ribbon.in::after{transform:translateX(0) skewX(-16deg)}
+.fx-ribbon.out::before,.fx-ribbon.out::after{transform:translateX(calc(var(--dir) * 115%)) skewX(-16deg)}
+.fx-ribbon.out::after{transition-duration:.74s}
+/* 小满 · 礼物盒 */
+.fx-gift::before,.fx-gift::after{left:0;right:0;height:51%;background:linear-gradient(180deg,#ffe9f1,#fbd3e2);transition:transform .56s var(--io)}
+.fx-gift::before{top:0;transform:translateY(-102%);box-shadow:0 6px 0 #f6b7ce inset,0 -10px 0 #f8c4d7 inset}
+.fx-gift::after{bottom:0;transform:translateY(102%);background:linear-gradient(180deg,#fbd3e2,#f9c6da);background-image:radial-gradient(rgba(255,255,255,.55) 2px,transparent 2.4px);background-size:28px 28px;background-color:#fbd3e2}
+.fx-gift.in::before,.fx-gift.in::after{transform:none}
+.fx-gift.out::before{transform:translateY(-102%);transition-duration:.62s}.fx-gift.out::after{transform:translateY(102%);transition-duration:.62s}
+.fx-gift svg{position:absolute;z-index:2;left:50%;top:50%;width:min(22%,180px);margin:0;transform:translate(-50%,-50%) scale(0) rotate(-20deg);color:#f08fb4;filter:drop-shadow(0 8px 10px rgba(190,90,130,.35));transition:transform .5s cubic-bezier(.3,1.7,.5,1) .22s}
+.fx-gift.in svg{transform:translate(-50%,-50%) scale(1)}
+.fx-gift.out svg{transform:translate(-50%,-50%) scale(0) rotate(30deg);transition:transform .3s ease-in}
+/* 片刻 · 百叶帘 */
+.fx-blinds{--slat:0;transition:--slat .62s var(--io)}
+.fx-blinds::before{inset:0;background:repeating-linear-gradient(180deg,#f1e9da 0,#e4d8c2 calc(var(--slat) * 8.2%),rgba(60,50,35,.35) calc(var(--slat) * 8.2%),transparent calc(var(--slat) * 8.34%),transparent 8.34%)}
+.fx-blinds.in{--slat:1}.fx-blinds.out{--slat:0;transition-duration:.7s}
+/* 掌心海 · 水 */
+.fx-water::before,.fx-water::after{left:-10%;right:-10%;top:-8%;bottom:-2%;border-radius:46% 54% 0 0 / 9% 7% 0 0;transform:translateY(108%);transition:transform .7s cubic-bezier(.5,0,.3,1)}
+.fx-water::before{background:linear-gradient(180deg,#d9f6f0,#9fe0d8 30%,#7fcfd0);opacity:.75;transition-duration:.56s}
+.fx-water::after{background:linear-gradient(180deg,#eafbf7,#b9ece4 26%,#8fd8d2 70%,#ffc9c2);border-radius:58% 42% 0 0 / 7% 10% 0 0}
+.fx-water.in::before,.fx-water.in::after{transform:translateY(0)}
+.fx-water.out::before,.fx-water.out::after{transform:translateY(108%);transition-duration:.76s}
+.fx-water.out::before{transition-duration:.6s}
+/* 宇宙回信机 · 胶囊 */
+.fx-capsule::before,.fx-capsule::after{top:-2%;bottom:-2%;width:51%;transition:transform .6s var(--io)}
+.fx-capsule::before{left:0;transform:translateX(-102%);background:linear-gradient(180deg,#bff0f7,#6fd3e6 45%,#3fb6d2);box-shadow:inset -40px 0 60px -30px rgba(10,60,90,.45),inset 0 30px 60px -20px rgba(255,255,255,.7)}
+.fx-capsule::after{right:0;transform:translateX(102%);background:linear-gradient(180deg,#f7fbff,#dfeaf3 50%,#c9d8e6);box-shadow:inset 40px 0 60px -30px rgba(40,70,110,.3),inset 0 30px 60px -20px rgba(255,255,255,.9)}
+.fx-capsule.in::before,.fx-capsule.in::after{transform:none}
+.fx-capsule.out::before{transform:translateX(-102%);transition-duration:.68s}.fx-capsule.out::after{transform:translateX(102%);transition-duration:.68s}
+/* GILT · 晨光 */
+.fx-dawn::before{inset:0;background:linear-gradient(100deg,#07080d 0 38%,#3b2a1c 46%,#f2c77a 50%,#fff3d6 51%,#f2c77a 53%,#3b2a1c 58%,#07080d 66% 100%);background-size:300% 100%;background-position:100% 0;opacity:0;transition:background-position .62s var(--io),opacity .2s}
+.fx-dawn.in::before{background-position:0 0;opacity:1}
+.fx-dawn.out::before{background-position:-100% 0;opacity:0;transition:background-position .76s var(--io),opacity .5s .3s}
+/* 减少动态 */
+.fx-fade{background:#000;opacity:0;transition:opacity .3s}.fx-fade.in{opacity:1}.fx-fade.out{opacity:0;transition-duration:.4s}
+
+/* 像素风的作品：字换成等宽 */
+.pj.pixel .pj-info h1 em,.pj.pixel .pj-count,.pj.pixel .pj-now .no,.pj.pixel .pj-now small,.pj.pixel .pj-reel i{font-family:var(--mono);font-style:normal}
+.pj.pixel .pj-face{border-radius:0}
+
+@media (max-width:820px){
+  #work.pj{--sw:94vw;grid-template-rows:auto auto auto auto;align-content:start;overflow:hidden auto}
+  .pj-arrow{display:none}
+  .pj-stage{padding-top:10px}
+  .pj-foot{grid-template-columns:1fr auto;align-items:start;padding-top:26px;min-height:0}
+  .pj.sound-on .pj-vol{width:96px}.pj-vol output{display:none}
+  .pj-sound span{white-space:nowrap}.pj-back{white-space:nowrap}
+  .pj-projector{grid-column:2;grid-row:1 / span 2;width:92px;align-self:center}
+  .pj-now{grid-column:1;grid-row:1;justify-self:start;text-align:left}
+  .pj-info{grid-column:1;grid-row:2;margin-top:10px}
+  .pj-beam,.pj-dust{display:none}
+  .pj-top{letter-spacing:.14em}
+}
+@media (prefers-reduced-motion:reduce){.pj.lit .pj-beam{animation:none;opacity:.6}}

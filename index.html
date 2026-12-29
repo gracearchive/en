@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Grace · Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="show.css">
+<link rel="stylesheet" href="finish.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+
+<!-- 1 · 书房 -->
+<dialog id="overview" aria-label="Quick View">
+  <header>Quick View <button id="dismiss" aria-label="Close preview">×</button></header>
+  <video id="trailer" playsinline preload="none" aria-label="Seven projects in thirty seconds"></video>
+  <footer><button id="playFilm">Pause</button><progress value="0" max="30" aria-label="Playback progress"></progress><button id="audioFilm">Mute</button></footer>
+</dialog>
+<section id="desk">
+
+  <div id="times" aria-label="Preview lighting"><button>Dawn</button><button>Day</button><button>Dusk</button><button>Night</button><button>Auto</button></div>
+  <button id="lightSwitch" aria-label="Switch between day and night" title="Switch between day and night">☼ / ☾</button>
+  <canvas id="room" aria-label="3D study. Click the folder on the monitor to explore the work."></canvas>
+  <div class="veil" id="veil">
+    <p class="veil-time" id="veilTime"></p>
+    <h1 class="veil-name"><span>G</span><span>r</span><span>a</span><span>c</span><span>e</span><span>.</span></h1>
+    
+  </div>
+  <span class="signature">Grace.</span>
+  <button id="open" disabled aria-label="Open Untitled"><i></i>Open Untitled</button>
+  <button id="skipIntro">Skip</button>
+</section>
+
+<!-- 2 · 文件夹里：未打开的作品 -->
+<section id="folder" hidden>
+  <header class="bar">
+    <button id="toDesk" class="logo">Grace.</button>
+    <span class="bar-mid" id="folderName"></span>
+    <div class="bar-end"><span id="folderCount"></span><button id="quick" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Quick View <i>30s</i></button></div>
+  </header>
+  <div id="shelf" aria-label="Swipe to browse projects"></div>
+  <button id="left" class="browse" aria-label="Previous project">‹</button><button id="right" class="browse" aria-label="Next project">›</button>
+  <div aria-live="polite" class="caption" id="caption"></div>
+  <footer class="foot"><span id="hint"></span><nav id="dots" aria-label="Select a project"></nav><span>← → &nbsp; Swipe</span></footer>
+</section>
+
+<!-- 3 · 打开之后：作品 -->
+<main id="work" hidden></main>
+
+<div id="wipe" aria-hidden="true"></div>
+<script defer src="grace.js"></script>
+<script defer src="light.js"></script>
+</body>
+</html>
